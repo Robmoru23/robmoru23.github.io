@@ -8,7 +8,8 @@ const translations = {
             publicaciones: "Publicaciones",
             congresos: "Congresos",
             proyectos: "Proyectos",
-            contacto: "Contacto"
+            contacto: "Contacto",
+            consultoria: "Consultoría"
         },
         hero: {
             title: "Roberto Morollón",
@@ -188,7 +189,8 @@ const translations = {
             publicaciones: "Publications",
             congresos: "Conferences",
             proyectos: "Projects",
-            contacto: "Contact"
+            contacto: "Contact",
+            consultoria: "Consulting"
         },
         hero: {
             title: "Roberto Morollón",
@@ -429,7 +431,7 @@ function updatePageContent() {
 
 function _updateNav(t) {
     const links = document.querySelectorAll('.nav-menu li a:not(.lang-toggle-btn)');
-    const keys = ['inicio', 'sobreMi', 'habilidades', 'publicaciones', 'congresos', 'proyectos', 'contacto'];
+    const keys = ['inicio', 'sobreMi', 'habilidades', 'publicaciones', 'congresos', 'proyectos', 'contacto', 'consultoria'];
     keys.forEach((key, i) => setNodeText(links, i, t.nav[key]));
 }
 
