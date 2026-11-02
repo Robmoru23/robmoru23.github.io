@@ -2,21 +2,19 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>ConsultorIA · borradores de portada</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="ConsultorIA · AI applied to your business">ConsultorIA · IA aplicada a tu negocio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Alegreya+Sans:wght@400;500;700&family=Alegreya:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Alegreya+Sans:wght@400;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
 <style>
-/* Tokens de Identidad/DESIGN.md (paquete 4). Cada variante solo cambia superficie y tipografía. */
+/* Tokens de Identidad/DESIGN.md (paquete 4). Tres portadas seguidas: A ChatGPT, B papel, D ChatGPT. */
 :root{
   --senal:#1e90ff; --cian:#22c3e6; --hoja:#3e9b57; --hoja-osc:#2f7a45; --roble:#1f5e33;
   --tinta:#0b2545; --gris:#5b6b62; --madera:#c49a62; --papel:#ffffff; --linea:#d5ded0;
   --fondo:var(--papel); --texto:var(--tinta); --suave:var(--gris); --acento:var(--senal);
   --f-titulo:"Cinzel",serif; --f-texto:"Alegreya Sans",system-ui,sans-serif;
 }
-[data-v="c"]{--f-titulo:"Alegreya",serif; --fondo:#fbfdfb}
-[data-v="d"]{--f-titulo:"Bricolage Grotesque",sans-serif; --fondo:#fbf8f1; --linea:#e4dccb}
 
 *{box-sizing:border-box;margin:0}
 body{background:var(--fondo);color:var(--texto);font:400 1.125rem/1.6 var(--f-texto)}
@@ -24,13 +22,13 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--cian);outline-offset:3px;border-radius:4px}
 .salto{position:absolute;left:-999px}.salto:focus{left:16px;top:16px;background:#fff;padding:8px;z-index:50}
 
-/* Selector de variante: herramienta de revisión, no parte de la web */
+/* Selector de idioma */
 .selector{position:fixed;right:12px;bottom:12px;z-index:40;display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(11,37,69,.88);font:500 .9rem var(--f-texto)}
 .selector button{all:unset;cursor:pointer;color:#cfe3f7;padding:8px 14px;border-radius:999px;min-height:28px}
 .selector button[aria-pressed="true"]{background:#fff;color:var(--tinta)}
 .selector button:focus-visible{outline:2px solid var(--cian)}
 
-/* Cabecera común */
+/* Cabecera (solo en la primera portada) */
 .cab{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(16px,4vw,48px)}
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 1.25rem "Cinzel",serif;letter-spacing:.02em}
 .marca img{width:40px;height:40px}
@@ -43,11 +41,9 @@ a{color:inherit}
 .boton:hover{transform:translateY(-1px)}
 .boton.claro{background:#fff;color:var(--tinta)}
 
-/* Héroes: solo se ve el de la variante activa */
-.heroe{display:none;position:relative;overflow:hidden}
-[data-v="a"] .h-a,[data-v="b"] .h-b,[data-v="c"] .h-c,[data-v="d"] .h-d{display:block}
+/* Portadas, una detrás de otra */
+.heroe{position:relative;overflow:hidden}
 .heroe .lienzo{position:absolute;inset:0;width:100%;height:100%;background-size:cover;background-position:center}
-.heroe .lienzo svg{width:100%;height:100%;display:block}
 .dentro{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
 h1{font-family:var(--f-titulo);font-weight:600;line-height:1.05;letter-spacing:-.01em}
 .sub{max-width:34em;font-size:clamp(1.1rem,1.6vw,1.3rem)}
@@ -61,28 +57,19 @@ h1{font-family:var(--f-titulo);font-weight:600;line-height:1.05;letter-spacing:-
 .h-a .lienzo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,26,51,0) 40%,rgba(7,26,51,.75))}
 
 /* B · Papel grabado: la identidad tal cual */
-.h-b{padding:120px 0 64px;text-align:center;border-bottom:1px solid var(--linea)}
+.h-b{padding:72px 0 64px;text-align:center;border-bottom:1px solid var(--linea)}
 .h-b .emblema{width:min(320px,70vw);margin:0 auto 8px;display:block}
 .h-b .nombre{font:600 clamp(2.4rem,6vw,4.2rem) "Cinzel",serif;color:var(--tinta)}
 .h-b .nombre b{color:var(--senal)}
 .h-b .por{color:var(--gris);margin-bottom:20px}
-.h-b h1{font:500 clamp(1.4rem,2.6vw,2rem) var(--f-texto);letter-spacing:0;margin:18px 0 10px}
+.h-b h2{font:500 clamp(1.4rem,2.6vw,2rem) var(--f-texto);letter-spacing:0;margin:18px auto 10px}
 .h-b .sub{margin:0 auto 32px}
 .h-b .ap{width:min(560px,90%);height:auto;display:block;margin:0 auto}
 
-/* C · Cuaderno de laboratorio: el potencial de acción es la portada */
-.h-c{padding:132px 0 40px;background-color:#fbfdfb;background-image:linear-gradient(#e6eff7 1px,transparent 1px),linear-gradient(90deg,#e6eff7 1px,transparent 1px);background-size:32px 32px}
-.h-c h1{font-size:clamp(2.4rem,6vw,4.8rem);max-width:13em;color:var(--tinta)}
-.h-c .sub{margin:22px 0 30px;color:#33475b}
-.h-c .traza{width:100%;height:auto;display:block;margin-top:24px}
-.h-c .traza path.pa{stroke-dasharray:2400;stroke-dashoffset:2400;animation:dibuja 2.4s .3s ease-out forwards}
-.h-c .pie-traza{display:flex;justify-content:space-between;color:var(--gris);font-size:.95rem;margin-top:6px}
-@keyframes dibuja{to{stroke-dashoffset:0}}
-
 /* D · Amanecer solarpunk: lámina a sangre arriba, papel abajo */
-.h-d{min-height:92svh;color:var(--tinta);background:#f4e6c8}
+.h-d{--f-titulo:"Bricolage Grotesque",sans-serif;min-height:92svh;color:var(--tinta);background:#f4e6c8}
 .h-d .dentro{min-height:92svh;display:flex;flex-direction:column;justify-content:center;padding-top:96px;padding-bottom:30vh}
-.h-d h1{font-size:clamp(2.8rem,8vw,6.4rem);font-weight:700;letter-spacing:-.03em;max-width:9em}
+.h-d h2{font:700 clamp(2.8rem,8vw,6.4rem)/1.05 var(--f-titulo);letter-spacing:-.03em;max-width:9em;margin-bottom:0}
 .h-d .sub{margin:18px 0 30px;font-weight:500}
 .h-d .boton{background:var(--roble)}
 
@@ -114,13 +101,12 @@ h2{font:600 clamp(1.8rem,3.4vw,2.6rem)/1.15 var(--f-titulo);margin-bottom:14px;m
 .contacto .intro{margin:0 auto 28px}
 .contacto .vias{margin-top:20px;color:var(--suave)}
 footer{text-align:center;padding:28px 16px 88px;color:var(--suave);font-size:.95rem}
-[data-v="d"] .datos{background:var(--roble)}
 
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.h-c .traza path.pa{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body data-v="a">
-<a class="salto" href="#contenido">Saltar al contenido</a>
+<body>
+<a class="salto" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <!-- Iconos de la tarjeta de ConsultorIA: documento, flujo, chip -->
@@ -129,168 +115,105 @@ footer{text-align:center;padding:28px 16px 88px;color:var(--suave);font-size:.95
   <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 3v4 M14 3v4 M10 17v4 M14 17v4 M3 10h4 M3 14h4 M17 10h4 M17 14h4"/></symbol>
 </svg>
 
-<!-- ============ A · Portada de cine ============ -->
+<!-- ============ A · Portada de cine (ChatGPT) ============ -->
 <header class="heroe h-a">
-  <div class="lienzo">
-    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Bosque de noche atravesado por una red de luz azul">
-      <defs>
-        <filter id="brillo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
-        <radialGradient id="luna" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7fc3ff" stop-opacity=".55"/><stop offset="1" stop-color="#7fc3ff" stop-opacity="0"/></radialGradient>
-      </defs>
-      <rect width="1600" height="900" fill="#071a33"/>
-      <circle cx="1180" cy="250" r="380" fill="url(#luna)"/>
-      <g fill="#cfe6ff" opacity=".7"><circle cx="120" cy="90" r="1.5"/><circle cx="340" cy="160" r="1.2"/><circle cx="560" cy="70" r="1.6"/><circle cx="820" cy="130" r="1.1"/><circle cx="980" cy="60" r="1.4"/><circle cx="1420" cy="110" r="1.3"/><circle cx="1500" cy="300" r="1"/><circle cx="700" cy="220" r="1"/></g>
-      <!-- fila del fondo -->
-      <g fill="#0d2c3f"><path d="M0 620 L60 420 L120 620Z M90 640 L170 380 L250 640Z M230 630 L300 450 L370 630Z M1250 640 L1330 400 L1410 640Z M1380 630 L1450 430 L1520 630Z M1480 640 L1560 380 L1640 640Z"/></g>
-      <!-- la red: axones de luz entre los árboles -->
-      <g transform="translate(0 150)"><g stroke="#1e90ff" stroke-width="2.5" fill="none" stroke-linecap="round">
-        <path d="M80 700 C300 640 420 720 620 600 S980 560 1180 620 S1460 700 1600 640" filter="url(#brillo)" opacity=".9"/>
-        <path d="M80 700 C300 640 420 720 620 600 S980 560 1180 620 S1460 700 1600 640"/>
-        <path d="M620 600 C700 520 760 480 820 380" stroke="#22c3e6"/>
-        <path d="M1180 620 C1150 540 1100 500 1060 440" stroke="#22c3e6"/>
-        <path d="M300 670 C320 600 360 560 420 520" stroke="#22c3e6"/>
-      </g>
-      <g fill="#22c3e6"><circle cx="820" cy="380" r="7"/><circle cx="1060" cy="440" r="6"/><circle cx="420" cy="520" r="6"/><circle cx="620" cy="600" r="9" fill="#bfe0f7"/><circle cx="1180" cy="620" r="9" fill="#bfe0f7"/></g>
-      <g fill="#22c3e6" filter="url(#brillo)" opacity=".8"><circle cx="820" cy="380" r="16"/><circle cx="620" cy="600" r="20"/><circle cx="1180" cy="620" r="20"/></g></g>
-      <!-- fila delantera -->
-      <g fill="#04121f"><path d="M-20 900 L110 470 L240 900Z M180 900 L330 520 L480 900Z M1080 900 L1250 450 L1420 900Z M1340 900 L1480 520 L1620 900Z"/><rect y="820" width="1600" height="80"/></g>
-    </svg>
-  </div>
-  <div class="cab"><a class="marca" href="#"><img src="emblema.svg" alt=""><span>Consultor<b>IA</b></span></a><nav><a href="#que">Qué hago</a><a href="#fases">Cómo trabajo</a><a href="#contacto">Contacto</a></nav></div>
+  <div class="lienzo" style="background-image:url(img/heroe-a-chatgpt.png)"></div>
+  <div class="cab"><a class="marca" href="#"><img src="emblema.svg" alt=""><span>Consultor<b>IA</b></span></a><nav><a href="#que" data-en="What I do">Qué hago</a><a href="#fases" data-en="How I work">Cómo trabajo</a><a href="#contacto" data-en="Contact">Contacto</a></nav></div>
   <div class="dentro">
-    <h1>Tu empresa ya tiene los datos. Falta que trabajen.</h1>
-    <p class="sub">Ordeno tus documentos y procesos, y construyo herramientas de IA que funcionan solas, con tus datos dentro de tu empresa.</p>
-    <p><a class="boton claro" href="#contacto">Cuéntame tu caso</a></p>
+    <h1 data-en="Your company already has the data. It just needs to put it to work.">Tu empresa ya tiene los datos. Falta que trabajen.</h1>
+    <p class="sub" data-en="I organise your documents and processes, and build AI tools that run on their own, with your data staying inside your company.">Ordeno tus documentos y procesos, y construyo herramientas de IA que funcionan solas, con tus datos dentro de tu empresa.</p>
+    <p><a class="boton claro" href="#contacto" data-en="Tell me about your case">Cuéntame tu caso</a></p>
   </div>
 </header>
 
 <!-- ============ B · Papel grabado ============ -->
 <header class="heroe h-b">
-  <div class="cab"><a class="marca" href="#"><img src="emblema.svg" alt=""><span>Consultor<b>IA</b></span></a><nav><a href="#que">Qué hago</a><a href="#fases">Cómo trabajo</a><a href="#contacto">Contacto</a></nav></div>
   <div class="dentro">
-    <img class="emblema" src="emblema.svg" alt="Emblema: árbol que es una neurona, entre una rama de roble y un circuito">
+    <img class="emblema" src="emblema.svg" alt="Emblema: árbol que es una neurona, entre una rama de roble y un circuito" data-en-alt="Emblem: a tree that is a neuron, between an oak branch and a circuit">
     <div class="nombre">Consultor<b>IA</b></div>
-    <div class="por">Roberto Morollón, neuroingeniero</div>
+    <div class="por" data-en="Roberto Morollón, neuroengineer">Roberto Morollón, neuroingeniero</div>
     <svg class="ap" viewBox="0 0 1200 260" aria-hidden="true"><path d="M0 200 H380 C400 200 405 188 420 188 C432 188 436 200 448 200 H520 C540 200 548 30 560 30 C572 30 580 120 600 230 C615 250 650 236 700 214 C760 200 800 200 1200 200" fill="none" stroke="#3e9b57" stroke-width="4"/></svg>
-    <h1>IA aplicada a tu negocio</h1>
-    <p class="sub">Ordeno tus datos, automatizo lo que se repite y te dejo una herramienta que funciona sola.</p>
-    <p><a class="boton" href="#contacto">Cuéntame tu caso</a></p>
+    <h2 data-en="AI applied to your business">IA aplicada a tu negocio</h2>
+    <p class="sub" data-en="I organise your data, automate what repeats, and leave you with a tool that runs on its own.">Ordeno tus datos, automatizo lo que se repite y te dejo una herramienta que funciona sola.</p>
+    <p><a class="boton" href="#contacto" data-en="Tell me about your case">Cuéntame tu caso</a></p>
   </div>
 </header>
 
-<!-- ============ C · Cuaderno de laboratorio ============ -->
-<header class="heroe h-c">
-  <div class="cab"><a class="marca" href="#"><img src="emblema.svg" alt=""><span>Consultor<b>IA</b></span></a><nav><a href="#que">Qué hago</a><a href="#fases">Cómo trabajo</a><a href="#contacto">Contacto</a></nav></div>
-  <div class="dentro">
-    <h1>Una neurona escucha, integra y decide. Tu negocio puede hacer lo mismo con sus datos.</h1>
-    <p class="sub">Llevo años convirtiendo señales del cerebro en decisiones. Ahora aplico el mismo método a los documentos, hojas de cálculo y procesos de tu empresa.</p>
-    <p><a class="boton" href="#contacto">Cuéntame tu caso</a></p>
-    <svg class="traza" viewBox="0 0 1200 260" role="img" aria-label="Un potencial de acción: de la señal pequeña al disparo">
-      <path d="M0 200 H1200" stroke="#cfdbe6" stroke-width="1" stroke-dasharray="4 6"/>
-      <path class="pa" d="M0 200 H380 C400 200 405 188 420 188 C432 188 436 200 448 200 H520 C540 200 548 30 560 30 C572 30 580 120 600 230 C615 250 650 236 700 214 C760 200 800 200 1200 200" fill="none" stroke="#1e90ff" stroke-width="4" stroke-linejoin="round"/>
-      <circle cx="560" cy="30" r="7" fill="#22c3e6"/>
-    </svg>
-    <div class="pie-traza"><span>Tus datos, dispersos</span><span>La decisión</span><span>Funciona solo</span></div>
-  </div>
-</header>
-
-<!-- ============ D · Amanecer solarpunk ============ -->
+<!-- ============ D · Amanecer solarpunk (ChatGPT) ============ -->
 <header class="heroe h-d">
-  <div class="lienzo">
-    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Amanecer sobre colinas verdes con un roble cuyas raíces son un circuito">
-      <rect width="1600" height="900" fill="#f4e6c8"/>
-      <rect y="0" width="1600" height="180" fill="#f8eedb"/>
-      <circle cx="1320" cy="450" r="140" fill="#f6c46a"/>
-      <!-- cordillera = potencial de acción -->
-      <path d="M0 600 H800 C830 600 840 585 860 585 C878 585 884 600 900 600 H1000 C1030 600 1045 330 1065 330 C1085 330 1100 470 1130 640 C1150 670 1200 650 1280 625 C1400 600 1500 600 1600 600 V900 H0Z" fill="#a9c77f"/>
-      <path d="M0 700 C300 640 600 690 900 660 S1400 640 1600 680 V900 H0Z" fill="#6e9b4e"/>
-      <path d="M0 780 C400 740 800 790 1600 760 V900 H0Z" fill="#3e9b57"/>
-      <!-- roble -->
-      <g transform="translate(1440 0)">
-        <path d="M0 780 V560" stroke="#7a5a34" stroke-width="22" stroke-linecap="round"/>
-        <path d="M0 640 L-60 590 M0 610 L50 560" stroke="#7a5a34" stroke-width="12" stroke-linecap="round"/>
-        <g fill="#2f7a45"><circle cx="-70" cy="540" r="70"/><circle cx="40" cy="500" r="85"/><circle cx="-10" cy="430" r="70"/><circle cx="100" cy="570" r="55"/></g>
-        <g fill="#22c3e6"><circle cx="-40" cy="470" r="7"/><circle cx="60" cy="450" r="7"/><circle cx="110" cy="560" r="6"/></g>
-        <!-- raíces de circuito -->
-        <g stroke="#1e90ff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 780 V830 H-120 V870"/><path d="M0 780 V850 H140"/><path d="M0 800 H-60 V900"/></g>
-        <g fill="#fff" stroke="#1e90ff" stroke-width="4"><circle cx="-120" cy="872" r="9"/><circle cx="142" cy="850" r="9"/></g>
-      </g>
-    </svg>
-  </div>
-  <div class="cab"><a class="marca" href="#"><img src="emblema.svg" alt=""><span>Consultor<b>IA</b></span></a><nav><a href="#que">Qué hago</a><a href="#fases">Cómo trabajo</a><a href="#contacto">Contacto</a></nav></div>
+  <div class="lienzo" style="background-image:url(img/heroe-d-chatgpt.png)"></div>
   <div class="dentro" style="margin-left:auto;margin-right:auto">
-    <h1>Tecnología que echa raíces.</h1>
-    <p class="sub">Herramientas de IA hechas a la medida de tu negocio, que siguen funcionando cuando yo ya me he ido.</p>
-    <p><a class="boton" href="#contacto">Cuéntame tu caso</a></p>
+    <h2 data-en="Technology that takes root.">Tecnología que echa raíces.</h2>
+    <p class="sub" data-en="AI tools tailored to your business, that keep working long after I've gone.">Herramientas de IA hechas a la medida de tu negocio, que siguen funcionando cuando yo ya me he ido.</p>
+    <p><a class="boton" href="#contacto" data-en="Tell me about your case">Cuéntame tu caso</a></p>
   </div>
 </header>
 
 <main id="contenido">
   <section id="que">
-    <h2>Qué hago</h2>
-    <p class="intro">Empiezo por lo que ya tienes y termino cuando funciona sin mí.</p>
+    <h2 data-en="What I do">Qué hago</h2>
+    <p class="intro" data-en="I start with what you already have and finish when it works without me.">Empiezo por lo que ya tienes y termino cuando funciona sin mí.</p>
     <div class="tres">
-      <div><svg stroke="var(--senal)"><use href="#i-doc"/></svg><h3>Datos</h3><p>Ordeno lo que ya tienes: hojas de cálculo, PDF, correos. Lo dejo listo para consultar en segundos.</p></div>
-      <div><svg stroke="var(--hoja)"><use href="#i-flujo"/></svg><h3>Procesos</h3><p>Automatizo las tareas que se repiten cada semana y que hoy se hacen a mano.</p></div>
-      <div><svg stroke="var(--cian)"><use href="#i-chip"/></svg><h3>Soluciones</h3><p>Construyo la herramienta: un buscador interno, un informe que se escribe solo, un asistente para tu equipo.</p></div>
+      <div><svg stroke="var(--senal)"><use href="#i-doc"/></svg><h3 data-en="Data">Datos</h3><p data-en="I organise what you already have: spreadsheets, PDFs, emails. I leave it ready to query in seconds.">Ordeno lo que ya tienes: hojas de cálculo, PDF, correos. Lo dejo listo para consultar en segundos.</p></div>
+      <div><svg stroke="var(--hoja)"><use href="#i-flujo"/></svg><h3 data-en="Processes">Procesos</h3><p data-en="I automate the tasks that repeat every week and are still done by hand.">Automatizo las tareas que se repiten cada semana y que hoy se hacen a mano.</p></div>
+      <div><svg stroke="var(--cian)"><use href="#i-chip"/></svg><h3 data-en="Solutions">Soluciones</h3><p data-en="I build the tool: an internal search engine, a report that writes itself, an assistant for your team.">Construyo la herramienta: un buscador interno, un informe que se escribe solo, un asistente para tu equipo.</p></div>
     </div>
   </section>
 
   <section class="datos" id="datos">
     <div>
-      <div><h2>Tus datos se quedan en casa</h2><p class="intro">La pregunta que todos me hacen primero.</p></div>
+      <div><h2 data-en="Your data stays in-house">Tus datos se quedan en casa</h2><p class="intro" data-en="The question everyone asks first.">La pregunta que todos me hacen primero.</p></div>
       <ul>
-        <li>Firmo un acuerdo de confidencialidad antes de ver nada.</li>
-        <li>Si hace falta, uso modelos de IA que corren en tu propio ordenador, sin enviar nada fuera.</li>
-        <li>Trabajo con una muestra o con datos de ejemplo hasta que tú decides dar el siguiente paso.</li>
-        <li>No reutilizo nada de lo que vea en tu empresa para otro cliente.</li>
+        <li data-en="I sign a confidentiality agreement before seeing anything.">Firmo un acuerdo de confidencialidad antes de ver nada.</li>
+        <li data-en="If needed, I use AI models that run on your own computer, sending nothing out.">Si hace falta, uso modelos de IA que corren en tu propio ordenador, sin enviar nada fuera.</li>
+        <li data-en="I work with a sample or example data until you decide on the next step.">Trabajo con una muestra o con datos de ejemplo hasta que tú decides dar el siguiente paso.</li>
+        <li data-en="I never reuse anything I see in your company for another client.">No reutilizo nada de lo que vea en tu empresa para otro cliente.</li>
       </ul>
     </div>
   </section>
 
   <section id="fases">
-    <h2>Cómo trabajo</h2>
-    <p class="intro">Tres fases. Al final de cada una decides si seguimos.</p>
+    <h2 data-en="How I work">Cómo trabajo</h2>
+    <p class="intro" data-en="Three phases. After each one, you decide whether we continue.">Tres fases. Al final de cada una decides si seguimos.</p>
     <ol class="fases">
-      <li><h3>Diagnóstico</h3><p>Una conversación y una muestra de tus datos. Te digo qué se puede automatizar y qué no merece la pena.</p></li>
-      <li><h3>Prototipo</h3><p>Una versión pequeña con tus datos reales, para que la pruebes antes de comprometerte.</p></li>
-      <li><h3>Puesta en marcha</h3><p>La instalo, enseño a tu equipo a usarla y la dejo documentada para que no dependas de mí.</p></li>
+      <li><h3 data-en="Diagnosis">Diagnóstico</h3><p data-en="A conversation and a sample of your data. I tell you what can be automated and what isn't worth it.">Una conversación y una muestra de tus datos. Te digo qué se puede automatizar y qué no merece la pena.</p></li>
+      <li><h3 data-en="Prototype">Prototipo</h3><p data-en="A small version with your real data, so you can try it before committing.">Una versión pequeña con tus datos reales, para que la pruebes antes de comprometerte.</p></li>
+      <li><h3 data-en="Rollout">Puesta en marcha</h3><p data-en="I install it, train your team to use it and document it so you don't depend on me.">La instalo, enseño a tu equipo a usarla y la dejo documentada para que no dependas de mí.</p></li>
     </ol>
   </section>
 
   <section class="quien" id="quien">
     <img src="emblema.svg" alt="" loading="lazy">
-    <div><h2>Quién soy</h2><p class="intro" style="margin:0">Roberto Morollón, neuroingeniero en Alicante. He pasado años analizando señales del cerebro con aprendizaje automático. Ahora aplico ese método a los datos de empresas e investigadores.</p></div>
+    <div><h2 data-en="Who I am">Quién soy</h2><p class="intro" style="margin:0" data-en="Roberto Morollón, neuroengineer based in Alicante, Spain. I spent years analysing brain signals with machine learning. Now I apply the same method to the data of companies and researchers.">Roberto Morollón, neuroingeniero en Alicante. He pasado años analizando señales del cerebro con aprendizaje automático. Ahora aplico ese método a los datos de empresas e investigadores.</p></div>
   </section>
 
   <section class="contacto" id="contacto">
-    <h2>Cuéntame tu caso</h2>
-    <p class="intro">Escríbeme qué tarea te roba más horas. Te respondo en dos días con una idea de cómo abordarla.</p>
-    <a class="boton" href="mailto:robmoru23@gmail.com?subject=Mi%20caso%20para%20ConsultorIA">Escribir un correo</a>
+    <h2 data-en="Tell me about your case">Cuéntame tu caso</h2>
+    <p class="intro" data-en="Write and tell me which task eats most of your hours. I'll reply within two days with an idea of how to approach it.">Escríbeme qué tarea te roba más horas. Te respondo en dos días con una idea de cómo abordarla.</p>
+    <a class="boton" href="mailto:robmoru23@gmail.com?subject=Mi%20caso%20para%20ConsultorIA" data-en-href="mailto:robmoru23@gmail.com?subject=My%20case%20for%20ConsultorIA" data-en="Send an email">Escribir un correo</a>
     <p class="vias">robmoru23@gmail.com</p>
   </section>
 </main>
-<footer>ConsultorIA · Roberto Morollón · Alicante</footer>
+<footer data-en="ConsultorIA · Roberto Morollón · Alicante, Spain">ConsultorIA · Roberto Morollón · Alicante</footer>
 
-<div class="selector" role="group" aria-label="Variante de portada">
-  <button data-set="a">A dibujo</button><button data-set="a-chatgpt">A ChatGPT</button><button data-set="a-gemini">A Gemini</button><button data-set="b">B papel</button><button data-set="c">C laboratorio</button><button data-set="d">D dibujo</button><button data-set="d-chatgpt">D ChatGPT</button><button data-set="d-gemini">D Gemini</button>
+<div class="selector" role="group" aria-label="Idioma / Language">
+  <button data-set="es" lang="es">ES</button><button data-set="en" lang="en">EN</button>
 </div>
 
 <script>
-// ?v=a|a-chatgpt|a-gemini|b|c|d|d-chatgpt|d-gemini deja una variante fija; si no, recuerda la última vista.
-// La parte tras el guion elige la portada generada img/heroe-<letra>-<generador>.*; sin ella, la ilustración SVG.
-const FOTOS = {'a-chatgpt':'img/heroe-a-chatgpt.png','a-gemini':'img/heroe-a-gemini.jpg','d-chatgpt':'img/heroe-d-chatgpt.png','d-gemini':'img/heroe-d-gemini.jpg'};
-const poner = v => {
-  const letra = v[0], foto = FOTOS[v];
-  document.body.dataset.v = letra;
-  const l = document.querySelector(`.h-${letra} .lienzo`);
-  if (l) { l.style.backgroundImage = foto ? `url(${foto})` : ''; l.querySelector('svg').style.display = foto ? 'none' : ''; }
-  document.querySelectorAll('.selector button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === v));
-  try { localStorage.setItem('landing-v', v) } catch (e) {}
+// ?lang=es|en fija el idioma; si no, el último elegido; si no, el del navegador. El texto en español es el del HTML; el inglés va en data-en.
+const poner = lang => {
+  document.documentElement.lang = lang;
+  const en = lang === 'en';
+  document.querySelectorAll('[data-en]').forEach(e => { e.dataset.es ??= e.textContent; e.textContent = en ? e.dataset.en : e.dataset.es; });
+  document.querySelectorAll('[data-en-alt]').forEach(e => { e.dataset.es ??= e.alt; e.alt = en ? e.dataset.enAlt : e.dataset.es; });
+  document.querySelectorAll('[data-en-href]').forEach(e => { e.dataset.esHref ??= e.getAttribute('href'); e.setAttribute('href', en ? e.dataset.enHref : e.dataset.esHref); });
+  document.querySelectorAll('.selector button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === lang));
+  try { localStorage.setItem('landing-lang', lang) } catch (e) {}
 };
-let v = new URLSearchParams(location.search).get('v');
-if (!v) try { v = localStorage.getItem('landing-v') } catch (e) {}
-poner(/^[abcd]$/.test(v || '') || FOTOS[v] ? v : 'a-chatgpt');
+let lang = new URLSearchParams(location.search).get('lang');
+if (!lang) try { lang = localStorage.getItem('landing-lang') } catch (e) {}
+poner(/^(es|en)$/.test(lang || '') ? lang : (navigator.language || '').startsWith('es') ? 'es' : 'en');
 document.querySelectorAll('.selector button').forEach(b => b.onclick = () => poner(b.dataset.set));
 </script>
 </body>
