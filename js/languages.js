@@ -43,7 +43,7 @@ const translations = {
                     { year: "2019", title: "Máster en Neurociencias", place: "Universidad Miguel Hernández" },
                     { year: "2020", title: "Máster en Robótica", place: "Universidad de Alicante" },
                     { year: "2020", title: "Investigador Predoctoral", place: "UMH · Instituto de Bioingeniería" },
-                    { year: "2025–26", title: "3 Publicaciones Q1", place: "IEEE · Brain Comms · TVST" }
+                    { year: "2025–26", title: "4 Artículos en revistas", place: "JNE · IEEE · Brain Comms · TVST" }
                 ]
             }
         },
@@ -83,6 +83,7 @@ const translations = {
             subtitle: "Participaciones en conferencias nacionales e internacionales",
             filters: {
                 all: "Todos",
+                "2026": "2026",
                 "2025": "2025",
                 "2024": "2024",
                 "2023": "2023",
@@ -224,7 +225,7 @@ const translations = {
                     { year: "2019", title: "Master's in Neurosciences", place: "Miguel Hernández University" },
                     { year: "2020", title: "Master's in Robotics", place: "University of Alicante" },
                     { year: "2020", title: "Predoctoral Researcher", place: "UMH · Institute of Bioengineering" },
-                    { year: "2025–26", title: "3 Q1 Publications", place: "IEEE · Brain Comms · TVST" }
+                    { year: "2025–26", title: "4 Journal articles", place: "JNE · IEEE · Brain Comms · TVST" }
                 ]
             }
         },
@@ -264,6 +265,7 @@ const translations = {
             subtitle: "Participation in national and international conferences",
             filters: {
                 all: "All",
+                "2026": "2026",
                 "2025": "2025",
                 "2024": "2024",
                 "2023": "2023",
@@ -524,7 +526,7 @@ function _updateConferences(t) {
     setText('#congresos .section-subtitle', t.conferences.subtitle);
 
     const filterBtns = document.querySelectorAll('.filter-btn');
-    ['all', '2025', '2024', '2023', '2022'].forEach((key, i) => {
+    ['all', '2026', '2025', '2024', '2023', '2022'].forEach((key, i) => {
         setNodeText(filterBtns, i, t.conferences.filters[key]);
     });
 
