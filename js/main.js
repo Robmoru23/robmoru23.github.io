@@ -205,8 +205,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
     overlay.addEventListener('click', closeMenu);
 
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && navMenu.classList.contains('active')) { closeMenu(); menuToggle.focus(); }
+    });
+
     window.addEventListener('resize', function() {
-        if (window.innerWidth > 768 && navMenu.classList.contains('active')) closeMenu();
+        if (window.innerWidth >= 1200 && navMenu.classList.contains('active')) closeMenu();
     });
 });
 
